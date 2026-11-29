@@ -1,0 +1,187 @@
+FORMULARZ ODPOWIEDZI - PROJEKT NORDVITA
+==================================================
+Uczestnik: Przemysław Jaskulski
+Wygenerowano: 3.10.2026, 17:39:13
+Wypelnione pola: 73 / 73
+★Imię i nazwisko
+   >> Przemysław Jaskulski
+★Adres e-mail
+   >> sufiks10@gmail.com
+
+=== Z1 - Phishing ===
+1.Domena nadawcyz pola From, nie Reply-To
+   >> nordvita-ksiegowosc.pl
+1b.Na czym polega sztuczkajedno zdanie
+   >> Wykorzystanie phishingu, metoda social engineering podszywając się mailowo pod podobną nazwę (nordvita-ksiegowosc.pl) do prawdziwej domeny (nordvita.pl) oraz używając prawdziwie wyglądających danych włącznie.
+2.Wynik weryfikacji SPF
+   >> fail
+3.Adres IP serwera nadawcyzapisz go - wraca w zadaniach 3, 4, 5 i 6
+   >> 185.243.115.87
+4.Prawdziwy adres docelowy linku
+   >> http://185.243.115.87/faktury/pobierz?id=1487&u=kowalska
+5.Nazwa załącznika
+   >> Faktura_FV_2026_03_1487.zip
+—Czy użyłeś podpowiedzi do zadania 1?
+   >> nie
+
+=== Z2 - Hash i lista IOC ===
+1.Suma SHA-256 próbkicały ciąg, 64 znaki
+   >> d1c47106d356387c665a78da7dd78df8fb7ce3c9f97266928d583e7ce218679e
+2.Rodzina złośliwego oprogramowania
+   >> RedLine Stealer
+2b.Kategoria
+   >> infostealer (zlodziej danych uwierzytelniajacych)
+3.Co ten program robi zaraz po uruchomieniu2–3 zdania własnymi słowami
+   >> Po uruchomieniu sprawdza dane zapisane w przeglądarkach oraz je wyciąga (hasła, nazwy użytkowników, cookies). Zbiera dane z klientów FTP, komunikatorów oraz portfeli kryptowalut. Wysyła cały zestaw na serwer sterujący jako HTTP POST, często usuwa się po wykonaniu zadania i nie zostawia śladów.
+4.Dlaczego siła hasła Kowalskiej nie miała znaczeniato pytanie wraca w raporcie - przemyśl je
+   >> Atakujący nie musi łamać hasła, on je dostaje przez szkodliwy program w momencie jego uruchomienia.
+5.Adres IP z listy IOC
+   >> 185.243.115.87
+5b.Czy zgadza się z adresem z zadania 1?
+   >> tak
+
+=== Z3 - Dziennik zdarzeń Windows ===
+1.Liczba wszystkich zdarzeń o ID 4625
+   >> 12
+2.Liczba nieudanych prób z adresu IP atakującegouwaga: to nie jest ta sama liczba, co w punkcie 1
+   >> 7
+2b.Nazwy kont, na które próbował się dostaćoddziel przecinkami
+   >> administrator, admin, backup, test, svc_admin, ksiegowosc, biuro
+3.Godzina pierwszego udanego logowania (4624) z tego IP
+   >> 2026-03-17 11:07:48
+3b.Na jakie konto
+   >> kowalska.a - Anna Kowalska
+4.Twoja obserwacja: porównaj punkt 2 z punktem 3kluczowe dla raportu w zadaniu 8
+   >> Na konta z punktu 2 atakujący próbował i mu się nie udało. Na konto z punktu 3 udało mu się za pierwszym razem, bez żadnej nieudanej próby.
+5.Nazwa konta utworzonego przez atakującego (4720)
+   >> svc_backup
+5b.Kto je utworzył i z jakiego adresu IP
+   >> Nazwa konta: kowalska.a , IP 185.243.115.87
+6.Grupa, do której dodano to konto (4732)
+   >> Administratorzy
+6b.Dlaczego to jest groźnejedno zdanie
+   >> Ponieważ zyskuje dostęp do uprawnień administratora.
+7.Godzina wyczyszczenia dziennika (1102) i przez kogo
+   >> 2026-03-17 12:05:16 przez svc_backup
+7b.Zacytuj zdanie z treści tego zdarzenia
+   >> "To zdarzenie jest zapisywane ZAWSZE, nawet jesli dziennik zostal wyczyszczony. Nie da sie go usunac przez samo czyszczenie logu."
+—Czy użyłeś podpowiedzi do zadania 3?
+   >> nie
+
+=== Z4 - Logi serwera WWW ===
+1.Liczba linii logu z adresu IP atakującego
+   >> 21
+2.User-Agent widoczny w automatycznych żądaniach
+   >> python-requests/2.31.0
+2b.Godzina pierwszego wystąpienia tego User-Agenta
+   >> 17/Mar/2026:11:44:19
+3.Ścieżki, które zwróciły kod 403
+   >> /admin HTTP/1.1
+/admin/uzytkownicy HTTP/1.1
+/ustawienia/uprawnienia HTTP/1.1
+/export/zamowienia?format=csv HTTP/1.1
+3b.Co to mówi o zachowaniu atakującegojedno zdanie
+   >> Szukał ręcznie i później przeszedł na skrypt napisany w Pythonie
+4.Ścieżka żądania z kodem 200 i największą odpowiedzią
+   >> export/klienci?format=csv HTTP/1.1
+4b.Godzina
+   >> 17/Mar/2026:11:48:53
+4c.Rozmiar odpowiedzi w bajtach
+   >> 1276928
+5.Rozmiar w megabajtach
+   >> 1,2177734375
+5b.Czy taka wartość powinna zwrócić uwagę i dlaczego
+   >> W porównaniu z resztą odpowiedzi ten był dużo większy, widać tutaj kopiowanie/eksportowanie dużej bazy danych.
+
+=== Z5 - Ruch sieciowy ===
+1.Godzina żądania HTTP POST na adres atakującego
+   >> 10:41:35
+1b.Ścieżka żądania
+   >> /gate.php
+2.Co dokładnie zostało wysłane2–3 zdania - to wyjaśnia zadanie 2
+   >> Stealer wysłał dane komputera użytkownika oraz wykradzione dane logowania zapisane w przeglądarkach Chrome i Edge. W przesyłce znajdowały się m.in. loginy i hasła do CRM, poczty, iFirma i intranetu oraz informacja o 41 wyeksportowanych cookies.
+3.Login przesłany przez FTP
+   >> nv_drop
+3b.Hasło przesłane przez FTP
+   >> Zrzut2026!x
+4.Dlaczego widzisz to hasło otwartym tekstemjedno zdanie
+   >> Ponieważ FTP nie szyfruje transmisji, więc dane logowania są przesyłane otwartym tekstem.
+5.Nazwa pliku z komendy STOR
+   >> eksport_klienci.zip
+6.Docelowy adres IP
+   >> 185.243.115.87
+6b.Czy ten sam, co w zadaniach 1, 3 i 4?
+   >> tak
+7.Dlaczego nikt tego nie zauważył2–3 zdania - wraca w raporcie
+   >> Firewall przepuszczał dozwolony ruch wychodzący, np. HTTP i FTP, ale prawdopodobnie nie analizował jego zawartości pod kątem wykradania danych. Bez mechanizmów takich jak IDS/IPS lub DLP ruch mógł wyglądać jak zwykła komunikacja sieciowa i nie wzbudzić alarmu.
+—Czy użyłeś podpowiedzi do zadania 5?
+   >> nie
+
+=== Z6 - Baza danych ===
+1.Liczba wpisów z IP atakującego w tabeli logi_dostepu
+   >> 4
+2.Liczba rekordów objętych eksportemtę liczbę usłyszy zarząd
+   >> 4812
+3.Konto użyte do eksportu
+   >> kowalska.a - Anna Kowalska
+3b.Czy zgadza się z kontem z zadania 3?
+   >> tak
+4.Liczba rekordów w całej tabeli klienciczęść dla chętnych, +1 pkt
+   >> 4812
+4b.Co to oznacza w porównaniu z punktem 2
+   >> Eksportowano wszystkie dane klientów.
+5.Ilu użytkowników NIE MA włączonego MFA+2 pkt - klucz do zadania 8
+   >> 15
+5b.Ilu użytkowników MA włączone MFA
+   >> 2
+6.Nazwy kolumn tabeli klienci
+   >> id
+nazwa_firmy
+osoba_kontaktowa
+pesel
+email
+telefon
+miasto
+data_dodania
+opiekun
+6b.Czy są tam dane osobowe? Jakie
+   >> Tak. Są to imiona i nazwiska, numery PESEL, adresy e-mail, numery telefonów i miejscowości.
+
+=== Z7 - Dekodowanie ===
+3.Co zobaczyłeś po odkodowaniujedno zdanie
+   >> Dane osobowe przypisane do danej firmy (w danych nazwa firmy, imię i nazwisko, PESEL, telefon, email oraz miasto
+4.Nazwy kolumn w odkodowanych danych
+   >> nazwa_firmy
+osoba_kontaktowa
+pesel
+email
+telefon
+miasto
+5.Które z nich to dane osobowe według RODO
+   >> Imię i nazwisko, PESEL, telefon, oraz email (ponieważ jest to mail składający się z imienia i nazwiska).
+6.Kodowanie a szyfrowanie - wyjaśnij różnicę2–3 zdania własnymi słowami
+   >> Kodowanie to sposób przedstawienia danych w innej postaci, który można odwrócić bez klucza. Szyfrowanie ma natomiast chronić dane przed nieuprawnionym dostępem i wymaga odpowiedniego klucza do odszyfrowania.
+6b.Czy potrzebowałeś klucza lub hasła? Co to mówi o ochronie tych danych
+   >> Nie, dane nie były zaszyfrowane. Samo kodowanie nie chroni przed wyciekiem danych, potrzeba również ich szyfrowania.
+7.Termin zgłoszenia do UODOdata i godzina
+   >> 20 marca, godz. 14:20.
+
+=== Z8 - Raport ===
+—Raport oddaję w osobnym pliku raport.pdf
+   >> tak
+
+=== Oświadczenie ===
+—Zadania wykonałem samodzielnie, na własnym komputerze, przy użyciu wymienionych narzędzi. Załączone zrzuty ekranu pochodzą z mojego ekranu.
+   >> potwierdzam
+—Data wypełnienia
+   >> 03.10.2026
+
+=== Uwagi dla prowadzącego ===
+—Które zadanie było najtrudniejsze i dlaczego
+   >> Napisanie raportu, czyli podsumowanie wszystkich danych. Wynikało to też z tego, że rozłożyłem zadanie na kilka dni.
+—Gdzie utknąłeś najbardziej
+   >> Zadanie z WireShark, ponieważ był to dla mnie dosyć nowy program (kwestia wyczucia interfejsu).
+—Co było niejasne w instrukcjach
+   >> Wszystko było jasne, wydaje mi się, że niektóre dema były zbyt dużym ułatwieniem (one same w sobie mogły być formą podpowiedzi).
+—Ile czasu zajął Ci cały projekt
+   >> ok. 5h
